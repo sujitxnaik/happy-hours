@@ -1,0 +1,785 @@
+/* ==========================================================================
+   HAPPY HOURS | Pure Veg Multicuisine Cafe
+   Shared stylesheet for index, about, menu, gallery and contact pages.
+
+   Contents
+    1. Fonts and design tokens   7. Cards
+    2. Base and typography       8. Tables and menu filter
+    3. Header and navigation     9. Gallery and lightbox
+    4. Buttons and links        10. Call-to-action sections
+    5. Hero sections            11. Footer
+    6. Section layouts          12. Animations and responsive rules
+   ========================================================================== */
+
+/* 1. Fonts and design tokens
+   Colours are drawn from the shopfront: signboard charcoal, marigold
+   lettering, striped green awning.
+   -------------------------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap");
+
+:root {
+  --color-ink: #231b17;
+  --color-muted: #685b52;
+  --color-bg: #fffaf0;
+  --color-surface: #ffffff;
+  --color-accent-bg: #fcefd2;
+  --color-primary: #ffb21c;
+  --color-primary-dark: #f09400;
+  --color-green: #17684a;
+  --color-green-light: #e3f2e9;
+  --color-dark: #271d18;
+  --color-on-dark: #f6ead9;
+  --color-border: #eee0c6;
+
+  --font-heading: "Baloo 2", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --container: 1120px;
+  --gutter: max(20px, (100% - var(--container)) / 2);
+  --section-space: clamp(56px, 8vw, 96px);
+  --header-height: 80px;
+
+  --radius: 18px;
+  --radius-pill: 999px;
+  --shadow: 0 6px 20px rgb(60 38 12 / 8%);
+  --shadow-lift: 0 16px 36px rgb(60 38 12 / 16%);
+  --transition: 0.25s ease;
+
+  /* Awning stripe used under the header and above the footer */
+  --awning: repeating-linear-gradient(90deg, var(--color-green) 0 22px, #fff 22px 44px);
+}
+
+/* 2. Base and typography
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.8vw, 2.6rem);
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.eyebrow {
+  color: var(--color-green);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-text {
+  max-width: 62ch;
+  color: var(--color-muted);
+  margin-bottom: 14px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 3px;
+}
+
+.site-footer :focus-visible,
+.cta-section :focus-visible,
+.lightbox :focus-visible {
+  outline-color: var(--color-primary);
+}
+
+/* 3. Header and navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgb(255 250 240 / 96%);
+  transition: box-shadow var(--transition);
+}
+
+.site-header::after,
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 8px;
+  background: var(--awning);
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-lift);
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--header-height) - 8px);
+  padding: 6px var(--gutter);
+}
+
+.brand {
+  border-radius: 50%;
+}
+
+.brand img {
+  width: 60px;
+  height: 60px;
+  transition: transform var(--transition);
+}
+
+.brand:hover img {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-links a {
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-links a:hover {
+  background: var(--color-accent-bg);
+}
+
+.nav-links a.active {
+  background: var(--color-dark);
+  color: var(--color-primary);
+}
+
+/* Shown on small screens only, and only when JavaScript is running */
+.menu-button {
+  display: none;
+  padding: 9px 20px;
+  border: 2px solid var(--color-dark);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font: 700 0.95rem var(--font-body);
+  cursor: pointer;
+}
+
+.menu-button[aria-expanded="true"] {
+  background: var(--color-dark);
+  color: var(--color-primary);
+}
+
+/* 4. Buttons and links
+   -------------------------------------------------------------------------- */
+.button {
+  display: inline-block;
+  padding: 13px 30px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: transform var(--transition), box-shadow var(--transition),
+    background-color var(--transition), color var(--transition);
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.primary-button {
+  background: var(--color-primary);
+  color: var(--color-ink);
+}
+
+.primary-button:hover {
+  background: var(--color-primary-dark);
+}
+
+.secondary-button {
+  border-color: var(--color-dark);
+}
+
+.secondary-button:hover {
+  background: var(--color-dark);
+  color: #fff;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--color-green);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition);
+}
+
+.text-link:hover {
+  border-color: currentColor;
+}
+
+.center-button,
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+/* 5. Hero sections
+   -------------------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  padding: var(--section-space) var(--gutter);
+  background: radial-gradient(circle at 0 0, var(--color-accent-bg), transparent 60%);
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.hero-text {
+  max-width: 44ch;
+  color: var(--color-muted);
+  font-size: 1.2rem;
+  margin-bottom: 28px;
+}
+
+/* Photographs share one framed treatment */
+.hero-image img,
+.split-section img {
+  width: 100%;
+  border: 8px solid var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+}
+
+.page-hero {
+  padding: clamp(48px, 7vw, 80px) var(--gutter);
+  background: var(--color-accent-bg);
+  text-align: center;
+}
+
+.page-hero h1 {
+  margin-bottom: 14px;
+}
+
+.page-hero p:last-child {
+  max-width: 56ch;
+  margin-inline: auto;
+  color: var(--color-muted);
+}
+
+/* 6. Section layouts
+   -------------------------------------------------------------------------- */
+.section {
+  padding: var(--section-space) var(--gutter);
+}
+
+.accent-section {
+  background: var(--color-accent-bg);
+}
+
+.split-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.card-grid,
+.category-grid,
+.contact-grid,
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card-grid,
+.category-grid {
+  margin-top: 30px;
+}
+
+/* A grid that opens a section needs no extra top space */
+.section > .category-grid:first-child {
+  margin-top: 0;
+}
+
+/* The menu page has eight categories, so use four columns */
+.section > .category-grid:first-child:has(> :nth-child(8)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* 7. Cards
+   -------------------------------------------------------------------------- */
+.info-card,
+.category-card,
+.contact-card {
+  padding: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.info-card:hover,
+.category-card:hover,
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lift);
+}
+
+.info-card {
+  border-top: 5px solid var(--color-primary);
+}
+
+.category-card {
+  border-left: 5px solid var(--color-green);
+}
+
+.category-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.info-card p,
+.category-card p,
+.contact-card p {
+  color: var(--color-muted);
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contact-card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.contact-card p {
+  margin-bottom: 20px;
+}
+
+.contact-card .button {
+  margin-top: auto;
+}
+
+/* 8. Tables and menu filter
+   -------------------------------------------------------------------------- */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 13px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+th {
+  background: var(--color-dark);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+tbody tr {
+  transition: background-color var(--transition);
+}
+
+tbody tr:hover {
+  background: var(--color-bg);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.menu-table-box td:last-child,
+.menu-table-box th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.menu-table-box td:last-child {
+  font-weight: 700;
+}
+
+tfoot td {
+  background: var(--color-green-light);
+  border: 0;
+  color: var(--color-green);
+  font-weight: 700;
+  /* Overrides the right-aligned, no-wrap price column rule */
+  text-align: center !important;
+  white-space: normal !important;
+}
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-button {
+  padding: 8px 18px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 700 0.92rem var(--font-body);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.filter-button:hover {
+  border-color: var(--color-primary);
+}
+
+.filter-button[aria-pressed="true"] {
+  background: var(--color-dark);
+  border-color: var(--color-dark);
+  color: var(--color-primary);
+}
+
+/* Opening hours: current day and live status (added by script.js) */
+tr.is-today {
+  background: var(--color-accent-bg);
+  font-weight: 700;
+}
+
+.open-status {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: #fbe4e0;
+  color: #9c2b17;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.open-status.is-open {
+  background: var(--color-green-light);
+  color: var(--color-green);
+}
+
+/* 9. Gallery and lightbox
+   -------------------------------------------------------------------------- */
+.gallery-card {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-card[role="button"] {
+  cursor: zoom-in;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.07);
+}
+
+.lightbox {
+  width: min(1000px, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+}
+
+.lightbox::backdrop {
+  background: rgb(20 12 6 / 90%);
+}
+
+.lightbox img {
+  width: 100%;
+  max-height: 74vh;
+  max-height: 74dvh;
+  object-fit: contain;
+}
+
+.lightbox-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.lightbox-controls button {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-ink);
+  font: 700 0.95rem var(--font-body);
+  cursor: pointer;
+}
+
+body:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+/* 10. Call-to-action sections
+   -------------------------------------------------------------------------- */
+.cta-section,
+.visit-section {
+  text-align: center;
+}
+
+.cta-section {
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+}
+
+.cta-section .eyebrow {
+  color: var(--color-primary);
+}
+
+.cta-section p:not(.eyebrow) {
+  margin-bottom: 8px;
+}
+
+.cta-section .button {
+  margin-top: 12px;
+}
+
+.visit-section {
+  background: var(--color-green-light);
+}
+
+/* 11. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: #1a130f;
+  color: var(--color-on-dark);
+  font-size: 0.97rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 36px;
+  padding: 56px var(--gutter) 36px;
+}
+
+.site-footer h3 {
+  color: var(--color-primary);
+}
+
+.footer-grid > div:first-child p {
+  max-width: 38ch;
+}
+
+.site-footer a {
+  display: inline-block;
+  padding: 2px 0;
+  text-decoration: none;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.site-footer a:hover {
+  color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.site-footer hr {
+  margin-inline: var(--gutter);
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+.copyright {
+  padding: 20px;
+  text-align: center;
+  font-size: 0.88rem;
+  opacity: 0.75;
+}
+
+/* 12. Animations and responsive rules
+   -------------------------------------------------------------------------- */
+/* Classes are added by script.js, so content stays visible without it */
+.reveal {
+  opacity: 0;
+  translate: 0 24px;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.6s ease, translate 0.6s ease,
+    transform var(--transition), box-shadow var(--transition);
+}
+
+/* Tablet */
+@media (max-width: 960px) {
+  .card-grid,
+  .category-grid,
+  .contact-grid,
+  .gallery-grid,
+  .section > .category-grid:first-child:has(> :nth-child(8)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero,
+  .split-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile navigation (keep 720px in step with script.js) */
+@media (max-width: 720px) {
+  .js .menu-button {
+    display: block;
+  }
+
+  .nav-links {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .js .nav-links {
+    display: none;
+    flex-direction: column;
+    padding: 10px 0;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+  }
+
+  .js .nav-links.is-open {
+    display: flex;
+  }
+}
+
+/* Small phones */
+@media (max-width: 560px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .card-grid,
+  .category-grid,
+  .contact-grid,
+  .gallery-grid,
+  .section > .category-grid:first-child:has(> :nth-child(8)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  th,
+  td {
+    padding: 11px 10px;
+    font-size: 0.92rem;
+  }
+
+  .hero-image img,
+  .split-section img {
+    border-width: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
